@@ -1779,6 +1779,9 @@ function setupResumeUploader() {
           downloadBtn.href = fileUrl;
           downloadBtn.download = file.name;
         }
+        if (heroResumeBtn) {
+          heroResumeBtn.href = fileUrl;
+        }
         if (filenameLabel) {
           const sizeKb = (file.size / 1024).toFixed(1);
           filenameLabel.textContent = `${file.name} (${sizeKb} KB)`;

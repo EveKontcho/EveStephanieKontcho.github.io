@@ -35,6 +35,7 @@
           <li><a href="#education" class="nav-link">Education &amp; Skills</a></li>
           <li><a href="#projects" class="nav-link">Projects &amp; Case Studies</a></li>
           <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-link">Resume ↗</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
@@ -105,12 +106,12 @@
               <path d="m12 5 7 7-7 7"></path>
             </svg>
           </a>
-          <a href="#experience" class="btn btn-secondary" id="heroResumeBtn">
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="heroResumeBtn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
               <polyline points="14 2 14 8 20 8"></polyline>
             </svg>
-            <span>Resume &amp; Experience</span>
+            <span>View Resume (PDF)</span>
           </a>
           <a href="#contact" class="btn btn-secondary">
             <span>Get in Touch</span>
@@ -442,26 +443,153 @@
               <div class="sandbox-title-block">
                 <h3>INTERACTIVE SPRINT HEALTH &amp; CEREMONIES SANDBOX</h3>
                 <p class="sandbox-subhead" id="caffeineDynamicTitle">
-                  Sprint Burndown Velocity: Tracking 87 Story Points to Zero Across 10 Days
+                  Deliverable Slide Deck: 10-Slide Agile Presentation for LSU Leadership
                 </p>
               </div>
 
               <!-- Switcher Mode Buttons -->
               <div class="sandbox-toggles">
-                <button class="caffeine-toggle-btn active-toggle" data-caffeine-mode="burndown">
+                <button class="caffeine-toggle-btn active-toggle" data-caffeine-mode="slides">
+                  Deliverable Slides (10 Slides)
+                </button>
+                <button class="caffeine-toggle-btn" data-caffeine-mode="case-study">
+                  Written Case Study (Document)
+                </button>
+                <button class="caffeine-toggle-btn" data-caffeine-mode="burndown">
                   Sprint Burndown (Velocity)
                 </button>
                 <button class="caffeine-toggle-btn" data-caffeine-mode="backlog">
-                  Sprint Backlog (10 Stories / 87 Pts)
+                  Sprint Backlog (87 Pts)
                 </button>
                 <button class="caffeine-toggle-btn" data-caffeine-mode="retro">
-                  Agile Retrospective (Process Health)
+                  Agile Retrospective
                 </button>
               </div>
             </div>
 
-            <!-- Tab 1: Burndown Canvas -->
-            <div id="caffeineBurndownContainer" class="caffeine-tab-pane">
+            <!-- Tab 1: Interactive Slide Deck Viewer (10 Slides) -->
+            <div id="caffeineSlidesContainer" class="caffeine-tab-pane">
+              <div class="slide-deck-viewer">
+                <div class="slide-viewport" id="slideViewport">
+                  <div class="slide-top-bar">
+                    <span>Louisiana State University · ISDS Agile Deliverable</span>
+                    <span>CAFFEINE FINDER</span>
+                  </div>
+
+                  <div class="slide-body" id="slideBodyContainer">
+                    <!-- Injected by script.js with slide 1-10 content -->
+                  </div>
+
+                  <div class="slide-bottom-bar">
+                    <span class="slide-badge-num" id="slideBadgeNum">1</span>
+                    <span>OCTOBER 5 · SCRUM MASTER: EVE KONTCHO</span>
+                  </div>
+                </div>
+
+                <!-- Slide Navigation Controls -->
+                <div class="slide-nav-bar">
+                  <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <button class="slide-nav-btn" id="prevSlideBtn" aria-label="Previous Slide">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                      </svg>
+                      <span>Prev</span>
+                    </button>
+                    <span class="slide-counter" id="slideCounterLabel">Slide 1 of 10</span>
+                    <button class="slide-nav-btn" id="nextSlideBtn" aria-label="Next Slide">
+                      <span>Next</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <!-- 10 Pagination Dots -->
+                  <div class="slide-dots-container" id="slideDotsContainer"></div>
+
+                  <div>
+                    <a href="caffeine_finder_slides.pdf" target="_blank" rel="noopener noreferrer" class="slide-nav-btn" title="Open Deliverable Slides PDF">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                      </svg>
+                      <span>Full PDF Slides</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sandbox-footer-notes">
+                <span>Interactive Presentation Deck · Use Prev/Next or Dots to Flip Through All 10 Slides</span>
+                <span style="color: #059669; font-weight: 700;">● 10-Slide Deck Embedded on Page</span>
+              </div>
+            </div>
+
+            <!-- Tab 2: Full Written Case Study Document (Paper Preview) -->
+            <div id="caffeineCaseStudyContainer" class="caffeine-tab-pane is-hidden">
+              <div class="case-study-doc-paper">
+                <div class="doc-paper-header">
+                  <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.5rem;">
+                    <div>
+                      <h4 class="doc-paper-title">Eve-Stephanie Yamdjieu Kontcho | Information Systems Portfolio</h4>
+                      <p class="doc-paper-subtitle">Louisiana State University · Candidate for Certified ScrumMaster (CSM)</p>
+                    </div>
+                    <a href="caffeine_finder_case_study.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.35rem 0.85rem; font-size: 0.72rem;">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="12" x2="12" y2="15"></line>
+                      </svg>
+                      <span>Download PDF</span>
+                    </a>
+                  </div>
+                  <h3 style="font-size: 1.15rem; font-weight: 900; color: var(--text-primary); margin-top: 0.5rem;">
+                    Case Study: Agile Project Management &amp; Scrum Facilitation (Caffeine Finder)
+                  </h3>
+                </div>
+
+                <div class="doc-paper-section-title">Professional Summary</div>
+                <p class="doc-paper-text">
+                  This case study highlights my practical application of Agile methodologies and Scrum facilitation. As I prepare for the Certified ScrumMaster credential, this sprint deliverable demonstrates my ability to manage a cross-functional team, prioritize user needs, and monitor sprint health to deliver a user-centric product.
+                </p>
+
+                <div class="doc-paper-section-title">Project Overview &amp; Objective</div>
+                <ul class="modal-list" style="margin-top: 0.25rem;">
+                  <li><strong>Product Vision:</strong> The "Caffeine Finder" is an application designed to help university students rapidly locate caffeine sources, including cafes, coffee shops, campus dining, vending areas, and campus events.</li>
+                  <li><strong>The Objective:</strong> Consolidating location, schedule, preference, and budget information into one application to streamline student decision-making.</li>
+                  <li><strong>My Role (Scrum Master):</strong> Facilitated a cross-functional Agile team consisting of a Product Owner (Aaliyah Ware) and five Developers (Thien Vu, Elizabeth Schlamel, Mika Devillier, Khalil Abdullah, Treylan Williams) to execute a 10-day sprint cycle.</li>
+                </ul>
+
+                <div class="doc-paper-section-title">Backlog Management &amp; Requirements Gathering</div>
+                <ul class="modal-list" style="margin-top: 0.25rem;">
+                  <li><strong>Product Backlog:</strong> Managed a comprehensive Product Backlog consisting of 29 distinct user stories mapping to diverse functional requirements, such as displaying location details, integrating turn-by-turn navigation, and applying real-time "Open Now" status filters.</li>
+                  <li><strong>Estimation &amp; Prioritization:</strong> Utilized Planning Poker with the team to assign story points and accurately estimate the developmental effort required for each feature.</li>
+                  <li><strong>Sprint Scoping:</strong> Successfully defined and scoped a 10-day Sprint Backlog pulling in 10 prioritized backlog items, totaling 87 story points.</li>
+                </ul>
+
+                <div class="doc-paper-section-title">Sprint Execution &amp; Metrics</div>
+                <ul class="modal-list" style="margin-top: 0.25rem;">
+                  <li><strong>Sprint Tracking:</strong> Actively tracked the completion of 87 story points across the 10-day sprint timeline using a detailed Sprint Burndown Chart.</li>
+                  <li><strong>Velocity Monitoring:</strong> Utilized the "Ideal Burndown" versus "Actual Burndown" trendlines to monitor team velocity, identify bottlenecks, and keep the sprint on schedule.</li>
+                </ul>
+
+                <div class="doc-paper-section-title">Agile Ceremonies &amp; Continuous Improvement</div>
+                <ul class="modal-list" style="margin-top: 0.25rem;">
+                  <li><strong>Sprint Retrospective:</strong> Led the retrospective ceremony to analyze team performance, championing a culture of continuous improvement.</li>
+                  <li><strong>Key Successes:</strong> Fostered highly productive meetings, strong team alignment, successful Planning Poker discussions, and effective feature scoping.</li>
+                  <li><strong>Adaptation &amp; Problem Solving:</strong> Addressed challenges such as overlapping backlog features and the complexity of writing technical user stories. Implemented an actionable improvement plan to gain a stronger grasp of technical details beforehand to better refine and prioritize future backlog items.</li>
+                </ul>
+              </div>
+
+              <div class="sandbox-footer-notes">
+                <span>Document: Official 2-Page Agile Case Study Deliverable · LSU Information Systems</span>
+                <span style="color: #059669; font-weight: 700;">● Full Written Case Study Document Embedded</span>
+              </div>
+            </div>
+
+            <!-- Tab 3: Burndown Canvas -->
+            <div id="caffeineBurndownContainer" class="caffeine-tab-pane is-hidden">
               <div class="chart-canvas-container">
                 <canvas id="burndownChartCanvas"></canvas>
               </div>
@@ -471,7 +599,7 @@
               </div>
             </div>
 
-            <!-- Tab 2: Sprint Backlog (10 Items / 87 Pts) -->
+            <!-- Tab 4: Sprint Backlog (10 Items / 87 Pts) -->
             <div id="caffeineBacklogContainer" class="caffeine-tab-pane is-hidden">
               <div class="agile-table-wrapper">
                 <table class="agile-backlog-table">
@@ -553,7 +681,7 @@
               </div>
             </div>
 
-            <!-- Tab 3: Agile Retrospective Matrix -->
+            <!-- Tab 5: Agile Retrospective Matrix -->
             <div id="caffeineRetroContainer" class="caffeine-tab-pane is-hidden">
               <div class="retro-columns-grid">
                 
@@ -676,7 +804,7 @@
               </div>
               <div>
                 <h3 class="resume-file-title" id="resumeFilenameLabel">Eve_Stephanie_Kontcho_Resume.pdf</h3>
-                <p class="resume-file-subtitle">Data Science &amp; Analytics Resume (PDF)</p>
+                <p class="resume-file-subtitle">Data Science &amp; Analytics Resume (PDF · 164 KB)</p>
               </div>
             </div>
 
@@ -689,7 +817,7 @@
                 <span>View Resume</span>
               </a>
 
-              <a href="resume.pdf" download="Eve_Kontcho_Resume.pdf" class="btn btn-primary" id="downloadResumeBtn" title="Download PDF to computer">
+              <a href="resume.pdf" download="Eve_Stephanie_Kontcho_Resume.pdf" class="btn btn-primary" id="downloadResumeBtn" title="Download PDF to computer">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
@@ -711,12 +839,11 @@
           </div>
 
           <div class="resume-notice-box">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="16" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: #059669;">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
             </svg>
-            <span>To permanently link your resume file: Place your PDF named <strong>"resume.pdf"</strong> into this portfolio folder.</span>
+            <span>Verified Official Resume: <strong>Eve_Stephanie_Kontcho_Resume.pdf</strong> · Direct PDF view in new tab &amp; 1-click download enabled.</span>
           </div>
         </div>
 
@@ -729,8 +856,8 @@
             <div class="timeline-pill-node"></div>
             <div class="timeline-card">
               <div class="timeline-header-row">
-                <h3 class="timeline-role">PATHOBIOLOGICAL SCIENCE RESEARCHER</h3>
-                <span class="timeline-date">OCT. 2025 — PRESENT</span>
+                <h3 class="timeline-role">PATHOBIOLOGICAL SCIENCE UNDERGRADUATE RESEARCHER</h3>
+                <span class="timeline-date">OCT. 2025 — AUG. 2026</span>
               </div>
               <div class="timeline-company">LSU School of Veterinary Medicine · Baton Rouge, LA</div>
               <p class="timeline-desc">
@@ -759,6 +886,44 @@
               <ul class="timeline-bullets">
                 <li>Applied descriptive analytics to large-scale healthcare datasets, building reports on patient admission rates and medication adherence for stakeholder review.</li>
                 <li>Performed diagnostic and cohort analysis to identify root-cause drivers of patient readmission trends, surfacing insights for clinical process improvement.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 3: Kroger Pharmacy -->
+          <div class="timeline-entry">
+            <div class="timeline-pill-node"></div>
+            <div class="timeline-card">
+              <div class="timeline-header-row">
+                <h3 class="timeline-role">PHARMACY TECHNICIAN INTERN</h3>
+                <span class="timeline-date">APR. 2024 — JUL. 2025</span>
+              </div>
+              <div class="timeline-company">Kroger Pharmacy · Florence, KY</div>
+              <p class="timeline-desc">
+                Managed and processed patient prescription data within pharmacy database systems, maintaining data accuracy and regulatory compliance.
+              </p>
+              <ul class="timeline-bullets">
+                <li>Managed and processed patient prescription data within pharmacy database systems, maintaining data accuracy and regulatory compliance.</li>
+                <li>Applied pharmacology and drug-classification knowledge to support safe, accurate prescription processing and patient education.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 4: Square One -->
+          <div class="timeline-entry">
+            <div class="timeline-pill-node"></div>
+            <div class="timeline-card">
+              <div class="timeline-header-row">
+                <h3 class="timeline-role">BUSINESS INTERN</h3>
+                <span class="timeline-date">AUG. 2022 — MAY 2023</span>
+              </div>
+              <div class="timeline-company">Square One · Erlanger, KY</div>
+              <p class="timeline-desc">
+                Conducted market research and built data-driven Excel and PowerPoint reports to support stakeholder strategic decision-making.
+              </p>
+              <ul class="timeline-bullets">
+                <li>Conducted market research and built data-driven Excel and PowerPoint reports to support stakeholder strategic decision-making.</li>
+                <li>Analyzed business operations data to identify and recommend process efficiency improvements.</li>
               </ul>
             </div>
           </div>
